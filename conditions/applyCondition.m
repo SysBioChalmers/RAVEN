@@ -41,6 +41,11 @@ function model = applyCondition(model, condition)
 %           - { rxn: r_1654, lb: -1000 }
 %           - { rxn: r_1992, lb: 0 }
 %           - { rxn: r_1663, lb: 0, ub: 0 }
+%           - { rxn: r_0714, lb: 0, ub: 0, copies: true }
+%
+%     copies: true sets the same lb and/or ub also on the copies of the
+%     reaction in an enzyme-constrained model: <id>_REV, <id>_EXP_<n> and
+%     <id>_REV_EXP_<n>, where they exist.
 %
 %         expected_uptake_count: 15
 %
@@ -140,6 +145,23 @@ if isfield(cond, 'bounds')
         end
         if isfield(b, 'ub')
             model.ub(rxnIdx) = b.ub;
+        end
+        if isfield(b, 'copies')
+            if ~islogical(b.copies) || ~isscalar(b.copies)
+                error('applyCondition:invalidCopies', ...
+                    '%s: copies must be true or false.', b.rxn);
+            end
+            if b.copies
+                pattern = ['^' regexptranslate('escape', b.rxn) ...
+                    '(_REV(_EXP_\d+)?|_EXP_\d+)$'];
+                isCopy = ~cellfun(@isempty, regexp(model.rxns, pattern, 'once'));
+                if isfield(b, 'lb')
+                    model.lb(isCopy) = b.lb;
+                end
+                if isfield(b, 'ub')
+                    model.ub(isCopy) = b.ub;
+                end
+            end
         end
     end
 end
