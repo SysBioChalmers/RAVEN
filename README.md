@@ -1,11 +1,17 @@
+> [!WARNING]
+> ## RAVEN 2 is superseded by RAVEN 3
+> **RAVEN 2 receives no further updates.**
+> - **RAVEN 3:** [github.com/CompMetEng/RAVEN](https://github.com/CompMetEng/RAVEN)
+> - **Documentation and installation:** [raven-docs.readthedocs.io](https://raven-docs.readthedocs.io/en/latest/)
+> - [Remove RAVEN 2](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#uninstall) before installing RAVEN 3.
+> - GECKO 3 works only with RAVEN 2, and GECKO 4 only with RAVEN 3.
+
 <img src="./RAVEN2.png" width="200px">
 
 [![Current release](https://img.shields.io/github/release/SysBioChalmers/RAVEN/all.svg)](https://GitHub.com/SysBioChalmers/RAVEN/releases/)
 [![GitHub Discussions](https://img.shields.io/github/discussions-search?query=repo%3Asysbiochalmers%2raven&label=GitHub%20Discussions)](https://github.com/SysBioChalmers/RAVEN/discussions)
 [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.3689518.svg)](https://doi.org/10.5281/zenodo.3689518)
 [![MATLAB File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://se.mathworks.com/matlabcentral/fileexchange/112330-raven-toolbox)
-
-> **RAVEN 2 is superseded by RAVEN 3 and receives no further updates.** RAVEN 3 is available at [CompMetEng/RAVEN](https://github.com/CompMetEng/RAVEN), and its documentation, including installation instructions, is at [raven-docs.readthedocs.io](https://raven-docs.readthedocs.io/en/latest/). [Remove RAVEN 2](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#uninstall) before installing RAVEN 3. GECKO 3 works only with RAVEN 2, and GECKO 4 only with RAVEN 3.
 
 ## About RAVEN 2
 
