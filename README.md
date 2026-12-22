@@ -5,6 +5,8 @@
 [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.3689518.svg)](https://doi.org/10.5281/zenodo.3689518)
 [![MATLAB File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://se.mathworks.com/matlabcentral/fileexchange/112330-raven-toolbox)
 
+> **RAVEN 2 is superseded by RAVEN 3 and receives no further updates.** RAVEN 3 is available at [CompMetEng/RAVEN](https://github.com/CompMetEng/RAVEN), and its documentation, including installation instructions, is at [raven-docs.readthedocs.io](https://raven-docs.readthedocs.io/en/latest/). [Remove RAVEN 2](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#uninstall) before installing RAVEN 3. GECKO 3 works only with RAVEN 2, and GECKO 4 only with RAVEN 3.
+
 ## About RAVEN 2
 
 The **RAVEN** (Reconstruction, Analysis and Visualization of Metabolic Networks) Toolbox 2 is a software suite for MATLAB that allows for semi-automated reconstruction of genome-scale models (GEMs). It makes use of published models and/or KEGG, MetaCyc databases, coupled with extensive gap-filling and quality control features. The software suite also contains methods for visualizing simulation results and omics data, as well as a range of methods for performing simulations and analyzing the results. The software is a useful tool for system-wide data analysis in a metabolic context and for streamlined reconstruction of metabolic networks based on protein homology.
