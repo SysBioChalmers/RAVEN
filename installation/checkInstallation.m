@@ -95,7 +95,7 @@ if exist(fullfile(ravenDir,'version.txt'), 'file') == 2
                     end
                     break
                 elseif i==3
-                    fprintf('   > You are running the latest RAVEN release\n');
+                    fprintf('   > You are running the latest RAVEN 2 release\n');
                 end
             end
         catch
@@ -111,6 +111,7 @@ end
 if strcmp(developMode,'versionOnly')
     return;
 end
+supersededNotice();
 
 fprintf(myStr(' > Checking MATLAB release',40))
 fprintf([version('-release') '\n'])
@@ -361,6 +362,32 @@ fprintf(myStr(' > Checking function uniqueness',40))
 checkFunctionUniqueness();
 
 fprintf('\n*** checkInstallation complete ***\n');
+printOrange('RAVEN 2 is superseded by RAVEN 3, see the notice at the start of this output\n');
+end
+
+function supersededNotice()
+% Printed on every run, except with 'versionOnly'. Uses no warning() or
+% error(), so that it cannot be switched off and does not stop a script.
+printOrange('\n*** RAVEN 2 IS SUPERSEDED BY RAVEN 3 ***\n');
+fprintf('    RAVEN 2 receives no further updates.\n');
+fprintf('    It can still be used, and this check continues below.\n\n');
+fprintf('    To change to RAVEN 3:\n');
+fprintf('    1. Remove RAVEN 2:  %s\n',webLink('https://github.com/SysBioChalmers/RAVEN/wiki/Installation#uninstall'));
+fprintf('    2. Install RAVEN 3: %s\n',webLink('https://raven-docs.readthedocs.io/en/latest/installation/raven.html'));
+fprintf('    What changes:       %s\n\n',webLink('https://raven-docs.readthedocs.io/en/latest/migrate.html'));
+fprintf('    GECKO 3 works only with RAVEN 2, and GECKO 4 only with RAVEN 3.\n');
+fprintf('    If you use GECKO, change both or keep both.\n\n');
+end
+
+function str = webLink(url)
+% Clickable in the MATLAB desktop, the plain address elsewhere
+str = url;
+try
+    if usejava('desktop')
+        str = ['<a href="' url '">' url '</a>'];
+    end
+catch
+end
 end
 
 function res = interpretResults(results)
