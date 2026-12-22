@@ -24,16 +24,22 @@
 <div class="box"><strong>removeRavenFromPath</strong></div>
 
 <h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
-<div class="box"><strong>function removeRavenFromPath() </strong></div>
+<div class="box"><strong>function removeRavenFromPath(folder) </strong></div>
 
 <h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
 <div class="fragment"><pre class="comment"> removeRavenFromPath
    This function removes all RAVEN directories and subdirectories from the
-   MATLAB path and saves the path. The RAVEN folder itself is kept. Only
-   RAVEN 2 is removed, a RAVEN 3 on the path is left alone. If RAVEN 2 is in
-   the MATLAB Add-Ons folder, a warning states how to remove it completely.
+   MATLAB path and saves the path. The RAVEN folder itself is kept. Without
+   input, only RAVEN 2 is removed, a RAVEN 3 on the path is left alone. If
+   RAVEN 2 is in the MATLAB Add-Ons folder, a warning states how to remove it
+   completely.
 
- Usage: removeRavenFromPath()</pre></div>
+ Input:
+   folder      character array, root of one RAVEN installation, for example
+               a RAVEN 3. Only this folder and its subdirectories are removed
+               from the path (optional, default every RAVEN 2 on the path)
+
+ Usage: removeRavenFromPath(folder)</pre></div>
 
 <!-- crossreference -->
 <h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
@@ -48,36 +54,49 @@ This function is called by:
 
 
 <h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
-<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function removeRavenFromPath()</a>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function removeRavenFromPath(folder)</a>
 0002 <span class="comment">% removeRavenFromPath</span>
 0003 <span class="comment">%   This function removes all RAVEN directories and subdirectories from the</span>
-0004 <span class="comment">%   MATLAB path and saves the path. The RAVEN folder itself is kept. Only</span>
-0005 <span class="comment">%   RAVEN 2 is removed, a RAVEN 3 on the path is left alone. If RAVEN 2 is in</span>
-0006 <span class="comment">%   the MATLAB Add-Ons folder, a warning states how to remove it completely.</span>
-0007 <span class="comment">%</span>
-0008 <span class="comment">% Usage: removeRavenFromPath()</span>
-0009 
-0010 <span class="comment">% RAVEN 2 has ravenCobraWrapper in struct_conversion, RAVEN 3 in src/conversion</span>
-0011 currPath  = transpose(strsplit(path(),pathsep));
-0012 isRaven   = endsWith(currPath,<span class="string">'struct_conversion'</span>) &amp; <span class="keyword">...</span>
-0013     cellfun(@(x) exist(fullfile(x,<span class="string">'ravenCobraWrapper.m'</span>),<span class="string">'file'</span>)==2,currPath);
-0014 ravenPath = unique(regexprep(currPath(isRaven),<span class="string">'[\\/]struct_conversion$'</span>,<span class="string">''</span>));
-0015 <span class="keyword">if</span> isempty(ravenPath)
-0016     <span class="keyword">return</span>
-0017 <span class="keyword">end</span>
-0018 
-0019 <span class="comment">% Remove from path</span>
-0020 ravenSubDirs = currPath(ismember(currPath,ravenPath) | startsWith(currPath,strcat(ravenPath,filesep)));
-0021 rmpath(ravenSubDirs{:});
-0022 savepath;
-0023 
-0024 addOnDir = ravenPath(contains(ravenPath,<span class="string">'MATLAB Add-Ons'</span>));
-0025 <span class="keyword">for</span> i=1:numel(addOnDir)
-0026     warning(<span class="string">'RAVEN:addOnFolder'</span>,[<span class="string">'RAVEN 2 is removed from the MATLAB path, but its files are still in the '</span><span class="keyword">...</span>
-0027         <span class="string">'MATLAB Add-Ons folder. If RAVEN 2 is listed under Add-Ons &gt; Manage Add-Ons, uninstall it '</span><span class="keyword">...</span>
-0028         <span class="string">'there. Afterwards, delete this folder if it still exists: %s'</span>],addOnDir{i});
-0029 <span class="keyword">end</span>
-0030 <span class="keyword">end</span></pre></div>
+0004 <span class="comment">%   MATLAB path and saves the path. The RAVEN folder itself is kept. Without</span>
+0005 <span class="comment">%   input, only RAVEN 2 is removed, a RAVEN 3 on the path is left alone. If</span>
+0006 <span class="comment">%   RAVEN 2 is in the MATLAB Add-Ons folder, a warning states how to remove it</span>
+0007 <span class="comment">%   completely.</span>
+0008 <span class="comment">%</span>
+0009 <span class="comment">% Input:</span>
+0010 <span class="comment">%   folder      character array, root of one RAVEN installation, for example</span>
+0011 <span class="comment">%               a RAVEN 3. Only this folder and its subdirectories are removed</span>
+0012 <span class="comment">%               from the path (optional, default every RAVEN 2 on the path)</span>
+0013 <span class="comment">%</span>
+0014 <span class="comment">% Usage: removeRavenFromPath(folder)</span>
+0015 
+0016 currPath  = transpose(strsplit(path(),pathsep));
+0017 <span class="keyword">if</span> nargin&gt;0 &amp;&amp; ~isempty(folder)
+0018     ravenPath = {regexprep(char(folder),<span class="string">'[\\/]+$'</span>,<span class="string">''</span>)};
+0019 <span class="keyword">else</span>
+0020     <span class="comment">% RAVEN 2 has ravenCobraWrapper in struct_conversion, RAVEN 3 in src/conversion</span>
+0021     isRaven   = endsWith(currPath,<span class="string">'struct_conversion'</span>) &amp; <span class="keyword">...</span>
+0022         cellfun(@(x) exist(fullfile(x,<span class="string">'ravenCobraWrapper.m'</span>),<span class="string">'file'</span>)==2,currPath);
+0023     ravenPath = unique(regexprep(currPath(isRaven),<span class="string">'[\\/]struct_conversion$'</span>,<span class="string">''</span>));
+0024     <span class="keyword">if</span> isempty(ravenPath)
+0025         <span class="keyword">return</span>
+0026     <span class="keyword">end</span>
+0027 <span class="keyword">end</span>
+0028 
+0029 <span class="comment">% Remove from path</span>
+0030 ravenSubDirs = currPath(ismember(currPath,ravenPath) | startsWith(currPath,strcat(ravenPath,filesep)));
+0031 <span class="keyword">if</span> isempty(ravenSubDirs)
+0032     error(<span class="string">'%s is not on the MATLAB path.'</span>,ravenPath{1});
+0033 <span class="keyword">end</span>
+0034 rmpath(ravenSubDirs{:});
+0035 savepath;
+0036 
+0037 addOnDir = ravenPath(contains(ravenPath,<span class="string">'MATLAB Add-Ons'</span>));
+0038 <span class="keyword">for</span> i=1:numel(addOnDir)
+0039     warning(<span class="string">'RAVEN:addOnFolder'</span>,[<span class="string">'This RAVEN is removed from the MATLAB path, but its files are still in the '</span><span class="keyword">...</span>
+0040         <span class="string">'MATLAB Add-Ons folder. If it is listed under Add-Ons &gt; Manage Add-Ons, uninstall it '</span><span class="keyword">...</span>
+0041         <span class="string">'there. Afterwards, delete this folder if it still exists: %s'</span>],addOnDir{i});
+0042 <span class="keyword">end</span>
+0043 <span class="keyword">end</span></pre></div>
 <hr><address>Generated by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" title="Matlab Documentation in HTML">m2html</a></strong> &copy; 2005</address>
 </body>
 </html>
