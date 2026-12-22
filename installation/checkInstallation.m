@@ -111,7 +111,8 @@ end
 if strcmp(developMode,'versionOnly')
     return;
 end
-supersededNotice();
+raven3Dir = findRaven3(ravenDir);
+supersededNotice(ravenDir,raven3Dir);
 
 fprintf(myStr(' > Checking MATLAB release',40))
 fprintf([version('-release') '\n'])
@@ -362,21 +363,57 @@ fprintf(myStr(' > Checking function uniqueness',40))
 checkFunctionUniqueness();
 
 fprintf('\n*** checkInstallation complete ***\n');
-printOrange('RAVEN 2 is superseded by RAVEN 3, see the notice at the start of this output\n');
+if isempty(raven3Dir)
+    printOrange('RAVEN 2 is superseded by RAVEN 3, see the notice at the start of this output\n');
+else
+    printOrange('RAVEN 2 is now used instead of RAVEN 3, see the notice at the start of this output\n');
+end
 end
 
-function supersededNotice()
+function supersededNotice(ravenDir,raven3Dir)
 % Printed on every run, except with 'versionOnly'. Uses no warning() or
 % error(), so that it cannot be switched off and does not stop a script.
 printOrange('\n*** RAVEN 2 IS SUPERSEDED BY RAVEN 3 ***\n');
 fprintf('    RAVEN 2 receives no further updates.\n');
 fprintf('    It can still be used, and this check continues below.\n\n');
+if ~isempty(raven3Dir)
+    fprintf('    RAVEN 3 is also on the MATLAB path:\n      %s\n',raven3Dir);
+    fprintf('    This check puts RAVEN 2 first on the path. Use only one of them at a time.\n');
+    fprintf('    GECKO 3 works only with RAVEN 2, and GECKO 4 only with RAVEN 3.\n\n');
+    fprintf('    To use RAVEN 3:\n');
+    printRemoval(ravenDir);
+    fprintf('      cd(''%s'')\n      checkRaven\n\n',strrep(raven3Dir,'''',''''''));
+    fprintf('    To keep RAVEN 2:\n');
+    printRemoval(raven3Dir);
+    fprintf('\n');
+    return
+end
 fprintf('    To change to RAVEN 3:\n');
 fprintf('    1. Remove RAVEN 2:  %s\n',webLink('https://github.com/SysBioChalmers/RAVEN/wiki/Installation#uninstall'));
 fprintf('    2. Install RAVEN 3: %s\n',webLink('https://raven-docs.readthedocs.io/en/latest/installation/raven.html'));
 fprintf('    What changes:       %s\n\n',webLink('https://raven-docs.readthedocs.io/en/latest/migrate.html'));
 fprintf('    GECKO 3 works only with RAVEN 2, and GECKO 4 only with RAVEN 3.\n');
 fprintf('    If you use GECKO, change both or keep both.\n\n');
+end
+
+function printRemoval(folder)
+if contains(folder,'MATLAB Add-Ons')
+    fprintf('      Uninstall it under Add-Ons > Manage Add-Ons, if it is listed there. If not:\n');
+end
+fprintf('      removeRavenFromPath(''%s'')\n',strrep(folder,'''',''''''));
+end
+
+function raven3Dir = findRaven3(ravenDir)
+% Folder of a RAVEN 3 on the MATLAB path, empty if there is none. The current
+% folder is not searched. checkRaven.m is in the root of RAVEN 3.
+raven3Dir = '';
+folders = strsplit(path(),pathsep);
+for i=1:numel(folders)
+    if ~isempty(folders{i}) && ~strcmp(folders{i},ravenDir) && isfile(fullfile(folders{i},'checkRaven.m'))
+        raven3Dir = folders{i};
+        return
+    end
+end
 end
 
 function str = webLink(url)
