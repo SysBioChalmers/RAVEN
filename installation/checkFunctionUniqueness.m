@@ -54,8 +54,22 @@ overlapFunctions={};
 multiRaven=false;
 multiFunction=false;
 
+%The folders of the checked functions, without folders that only start with
+%the same text, such as RAVEN3 next to RAVEN
+isChecked=ismember(matlabPaths,ravenDir) | startsWith(matlabPaths,strcat(ravenDir,filesep));
+
+%RAVEN 3 has many functions with the same names. It is reported in one line
+raven3Dir={};
+if nargin<1
+    isRaven3=cellfun(@(x) ~isempty(x) && isfile(fullfile(x,'checkRaven.m')),matlabPaths) & ~isChecked;
+    raven3Dir=matlabPaths(isRaven3);
+    for i=1:numel(raven3Dir)
+        isChecked=isChecked | strcmp(matlabPaths,raven3Dir{i}) | startsWith(matlabPaths,[raven3Dir{i} filesep]);
+    end
+end
+
 for i=1:numel(matlabPaths)
-    if ~startsWith(matlabPaths{i},ravenDir)
+    if ~isChecked(i)
         temp_res=dir([matlabPaths{i} '/*.m']);
         if ~isempty(temp_res)
             pathFunctions={temp_res.name}';
@@ -76,12 +90,15 @@ for i=1:numel(matlabPaths)
     end
 end
 
-if multiRaven==true || multiFunction == true
+if multiRaven==true || multiFunction == true || ~isempty(raven3Dir)
         if nargout > 0
             status = false;
         else
             fprintf('Fail\n')
         end
+    for i=1:numel(raven3Dir)
+        fprintf('   RAVEN 3 has functions with the same names: %s\n',raven3Dir{i});
+    end
     if multiRaven==true && nargin < 1
         error(['Multiple RAVEN versions detected in MATLAB path. Remove all ',...
                'RAVEN directories from the MATLAB path with removeRavenFromPath(), ',...

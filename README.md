@@ -1,3 +1,11 @@
+> [!WARNING]
+> ## RAVEN 2 is superseded by RAVEN 3
+> **RAVEN 2 receives no further updates.**
+> - **RAVEN 3:** [github.com/CompMetEng/RAVEN](https://github.com/CompMetEng/RAVEN)
+> - **Documentation and installation:** [raven-docs.readthedocs.io](https://raven-docs.readthedocs.io/en/latest/)
+> - [Remove RAVEN 2](https://github.com/SysBioChalmers/RAVEN/wiki/Installation#uninstall) before installing RAVEN 3.
+> - GECKO 3 works only with RAVEN 2, and GECKO 4 only with RAVEN 3.
+
 <img src="./RAVEN2.png" width="200px">
 
 [![Current release](https://img.shields.io/github/release/SysBioChalmers/RAVEN/all.svg)](https://GitHub.com/SysBioChalmers/RAVEN/releases/)
