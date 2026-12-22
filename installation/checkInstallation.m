@@ -47,7 +47,7 @@ installType = 2; % If neither git nor add-on, then ZIP was downloaded
 addList = matlab.addons.installedAddons;
 if isfolder(fullfile(ravenDir,'.git'))
     installType = 0;
-elseif any(strcmp(addList.Name,'RAVEN Toolbox'))
+elseif contains(ravenDir,'MATLAB Add-Ons') % The name differs between RAVEN versions
     installType = 1;
 end
 
